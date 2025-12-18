@@ -1,3 +1,7 @@
 .vscode/settings.json
 1.c
 
+output/打印链表（递归方式）.exe
+output/反转一个链表.exe
+output/头部插入一个节点.exe
+output/在任意位置删除一个节点.exe

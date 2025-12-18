@@ -1,7 +1,7 @@
 #include<stdio.h>
 #include<stdlib.h>
 #include<string.h>
-typedef struct Node{
+typedef struct Node{//每一个结点所包含的，数据域与指针域
     char task[100];
     struct Node* next;
 }Node;
@@ -23,8 +23,8 @@ void insert_at_head(Node* head,char task[]){  //头插法
     new_node->next = head->next;
     head->next = new_node;
 }
-void insert_at_middle(Node* head,char task[],unsigned int pos){
-    Node* current = head;
+void insert_at_middle(Node* head,char task[],unsigned int pos){//指定位置插入
+    Node* current = head;//头指针的地址转给current
     int count =0;
     while(current !=  NULL && count <pos){
         current = current->next;
@@ -63,7 +63,7 @@ void free_list(Node* head){//释放节点内存；
     while (current != NULL){
         Node* temp = current;
         current = current->next;//先移动指针，再释放前一个节点的内存
-        free(temp);
+        free(temp);//free本身就是可以释放结点内存的函数，此处的void是为了移动指针防止结点断联
     }
 }
 void delete_first(Node* head){//删除首元结点
@@ -114,7 +114,7 @@ int main(){
     insert_at_middle(head,"学习算法",2);
     inserrt_at_tail(head,"学习操作系统");
     traverse_list(head);
-    free_list(head);
+    free_list(head);//依次释放动态变量的内存，防止占用有限的内存资源
     return 0;
     }
   

@@ -84,7 +84,7 @@ void delete_at_tail(Node** head){//删除尾结点
     current->next = NULL;
     free(temp);
 }
-void delete_at_position(Node** head, unsigned int pos){//指定位置删除
+void delete_at_position(Node** head, unsigned int pos){//指定位置删除  //unsigned int表示无符号整数型，即前面不能有负号
     if(*head == NULL){
         printf("链表为空，无法删除！\n");
         return;
